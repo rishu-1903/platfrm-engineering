@@ -5,7 +5,6 @@ from agent.agent import agent
 
 st.set_page_config(page_title="Platform Engineering AI Agent", page_icon="🤖", layout="wide")
 st.title("🤖 Platform Engineering AI Agent")
-st.caption("Gemini-powered internal developer platform assistant")
 
 try:
     key = st.secrets.get("GEMINI_API_KEY", "")
@@ -13,11 +12,6 @@ except Exception:
     key = ""
 if key and not os.getenv("GEMINI_API_KEY"):
     os.environ["GEMINI_API_KEY"] = key
-
-if agent.gemini.enabled:
-    st.success(f"Gemini enabled • {agent.gemini.model}")
-else:
-    st.info("Gemini is not configured. Running deterministic fallback mode.")
 
 with st.sidebar:
     st.header("🛠️ Capabilities")
