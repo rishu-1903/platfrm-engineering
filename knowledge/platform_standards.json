@@ -1,0 +1,35 @@
+{
+    "python": {
+        "recommended_version": "3.11",
+        "frameworks": [
+            "FastAPI",
+            "Flask"
+        ],
+        "containerization": "Docker"
+    },
+    "aws": {
+        "compute": "Amazon ECS Fargate",
+        "container_registry": "Amazon ECR",
+        "monitoring": "Amazon CloudWatch",
+        "secrets": "AWS Secrets Manager",
+        "load_balancing": "Application Load Balancer"
+    },
+    "terraform": {
+        "required": true,
+        "provider": "AWS"
+    },
+    "security": {
+        "access_control": "Least Privilege",
+        "secret_management": "AWS Secrets Manager",
+        "encryption": "AWS KMS / service-managed encryption",
+        "image_scanning": "ECR image scanning"
+    },
+    "deployment": {
+        "container": "Docker",
+        "registry": "ECR",
+        "compute": "ECS Fargate",
+        "monitoring": "CloudWatch",
+        "health_checks": true,
+        "rollback": "Last known-good immutable image/task definition"
+    }
+}
